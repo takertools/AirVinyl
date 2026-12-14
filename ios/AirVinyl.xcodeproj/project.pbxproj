@@ -1,0 +1,320 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		1A00000000000000000000B1 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A00000000000000000000F1 /* AppDelegate.swift */; };
+		1A00000000000000000000B2 /* MainViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A00000000000000000000F2 /* MainViewController.swift */; };
+		1A00000000000000000000B3 /* SettingsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A00000000000000000000F3 /* SettingsViewController.swift */; };
+		1A00000000000000000000B4 /* Skin.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A00000000000000000000F4 /* Skin.swift */; };
+		1A00000000000000000000B5 /* Ui.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A00000000000000000000F5 /* Ui.swift */; };
+		1A00000000000000000000B6 /* AudioEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A00000000000000000000F6 /* AudioEngine.swift */; };
+		1A00000000000000000000B7 /* GyroDriver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A00000000000000000000F7 /* GyroDriver.swift */; };
+		1A00000000000000000000B8 /* WaveView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A00000000000000000000F8 /* WaveView.swift */; };
+		1A00000000000000000000B9 /* DiscView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A00000000000000000000F9 /* DiscView.swift */; };
+		1A00000000000000000000BA /* VolSquareView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A00000000000000000000FA /* VolSquareView.swift */; };
+		1A00000000000000000000BB /* IconCircleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A00000000000000000000FB /* IconCircleView.swift */; };
+		1A00000000000000000000BC /* LandscapeHUDView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A00000000000000000000FC /* LandscapeHUDView.swift */; };
+		1A00000000000000000000C1 /* DvsSender.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A00000000000000000000D1 /* DvsSender.swift */; };
+		1A00000000000000000000C2 /* DvsViewControllers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A00000000000000000000D2 /* DvsViewControllers.swift */; };
+		1A00000000000000000000BD /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 1A00000000000000000000FE /* Assets.xcassets */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		1A0000000000000000000003 /* AirVinyl.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = AirVinyl.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		1A00000000000000000000F1 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		1A00000000000000000000F2 /* MainViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainViewController.swift; sourceTree = "<group>"; };
+		1A00000000000000000000F3 /* SettingsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsViewController.swift; sourceTree = "<group>"; };
+		1A00000000000000000000F4 /* Skin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Skin.swift; sourceTree = "<group>"; };
+		1A00000000000000000000F5 /* Ui.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Ui.swift; sourceTree = "<group>"; };
+		1A00000000000000000000F6 /* AudioEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioEngine.swift; sourceTree = "<group>"; };
+		1A00000000000000000000F7 /* GyroDriver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GyroDriver.swift; sourceTree = "<group>"; };
+		1A00000000000000000000F8 /* WaveView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WaveView.swift; sourceTree = "<group>"; };
+		1A00000000000000000000F9 /* DiscView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiscView.swift; sourceTree = "<group>"; };
+		1A00000000000000000000FA /* VolSquareView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VolSquareView.swift; sourceTree = "<group>"; };
+		1A00000000000000000000FB /* IconCircleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IconCircleView.swift; sourceTree = "<group>"; };
+		1A00000000000000000000FC /* LandscapeHUDView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LandscapeHUDView.swift; sourceTree = "<group>"; };
+		1A00000000000000000000D1 /* DvsSender.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DvsSender.swift; sourceTree = "<group>"; };
+		1A00000000000000000000D2 /* DvsViewControllers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DvsViewControllers.swift; sourceTree = "<group>"; };
+		1A00000000000000000000FD /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		1A00000000000000000000FE /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		1A000000000000000000000A /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		1A0000000000000000000004 = {
+			isa = PBXGroup;
+			children = (
+				1A0000000000000000000005 /* AirVinyl */,
+				1A0000000000000000000008 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		1A0000000000000000000005 /* AirVinyl */ = {
+			isa = PBXGroup;
+			children = (
+				1A00000000000000000000F1 /* AppDelegate.swift */,
+				1A00000000000000000000F2 /* MainViewController.swift */,
+				1A00000000000000000000F3 /* SettingsViewController.swift */,
+				1A00000000000000000000D2 /* DvsViewControllers.swift */,
+				1A0000000000000000000006 /* Core */,
+				1A0000000000000000000007 /* Views */,
+				1A00000000000000000000FD /* Info.plist */,
+				1A00000000000000000000FE /* Assets.xcassets */,
+			);
+			path = AirVinyl;
+			sourceTree = "<group>";
+		};
+		1A0000000000000000000006 /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				1A00000000000000000000F4 /* Skin.swift */,
+				1A00000000000000000000F5 /* Ui.swift */,
+				1A00000000000000000000F6 /* AudioEngine.swift */,
+				1A00000000000000000000F7 /* GyroDriver.swift */,
+				1A00000000000000000000D1 /* DvsSender.swift */,
+			);
+			path = Core;
+			sourceTree = "<group>";
+		};
+		1A0000000000000000000007 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				1A00000000000000000000F8 /* WaveView.swift */,
+				1A00000000000000000000F9 /* DiscView.swift */,
+				1A00000000000000000000FA /* VolSquareView.swift */,
+				1A00000000000000000000FB /* IconCircleView.swift */,
+				1A00000000000000000000FC /* LandscapeHUDView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		1A0000000000000000000008 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				1A0000000000000000000003 /* AirVinyl.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		1A0000000000000000000002 /* AirVinyl */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1A000000000000000000000D /* Build configuration list for PBXNativeTarget "AirVinyl" */;
+			buildPhases = (
+				1A0000000000000000000009 /* Sources */,
+				1A000000000000000000000A /* Frameworks */,
+				1A000000000000000000000B /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = AirVinyl;
+			productName = AirVinyl;
+			productReference = 1A0000000000000000000003 /* AirVinyl.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		1A0000000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					1A0000000000000000000002 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+				};
+			};
+			buildConfigurationList = 1A000000000000000000000C /* Build configuration list for PBXProject "AirVinyl" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = zh_CN;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				zh_CN,
+				en,
+				Base,
+			);
+			mainGroup = 1A0000000000000000000004;
+			productRefGroup = 1A0000000000000000000008 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				1A0000000000000000000002 /* AirVinyl */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		1A000000000000000000000B /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1A00000000000000000000BD /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		1A0000000000000000000009 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1A00000000000000000000B1 /* AppDelegate.swift in Sources */,
+				1A00000000000000000000B2 /* MainViewController.swift in Sources */,
+				1A00000000000000000000B3 /* SettingsViewController.swift in Sources */,
+				1A00000000000000000000B4 /* Skin.swift in Sources */,
+				1A00000000000000000000B5 /* Ui.swift in Sources */,
+				1A00000000000000000000B6 /* AudioEngine.swift in Sources */,
+				1A00000000000000000000B7 /* GyroDriver.swift in Sources */,
+				1A00000000000000000000B8 /* WaveView.swift in Sources */,
+				1A00000000000000000000B9 /* DiscView.swift in Sources */,
+				1A00000000000000000000BA /* VolSquareView.swift in Sources */,
+				1A00000000000000000000BB /* IconCircleView.swift in Sources */,
+				1A00000000000000000000BC /* LandscapeHUDView.swift in Sources */,
+				1A00000000000000000000C1 /* DvsSender.swift in Sources */,
+				1A00000000000000000000C2 /* DvsViewControllers.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		1A000000000000000000000E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		1A000000000000000000000F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		1A0000000000000000000010 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = GK65FQZH2X;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = AirVinyl/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				PRODUCT_BUNDLE_IDENTIFIER = com.taker.gyrovinyl;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		1A0000000000000000000011 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = GK65FQZH2X;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = AirVinyl/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				PRODUCT_BUNDLE_IDENTIFIER = com.taker.gyrovinyl;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		1A000000000000000000000C /* Build configuration list for PBXProject "AirVinyl" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1A000000000000000000000E /* Debug */,
+				1A000000000000000000000F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		1A000000000000000000000D /* Build configuration list for PBXNativeTarget "AirVinyl" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1A0000000000000000000010 /* Debug */,
+				1A0000000000000000000011 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 1A0000000000000000000001 /* Project object */;
+}

@@ -1,0 +1,261 @@
+/* AirVinyl · 独立 AirCrossFader 推子悬浮窗（字 / 灯 / 线 统一白色） */
+:root {
+  --bg: #141619;
+  --panel: #26292e;
+  --panel-2: #2f3339;
+  --border: #3a3e45;
+  --text: #ffffff;
+  --dim: #ffffff;
+  --a: #ffffff;
+  --b: #ffffff;
+  --good: #ffffff;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+
+html, body {
+  height: 100%;
+  font-family: -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px 12px 12px;
+}
+
+/* ---------- 标题栏 ---------- */
+.xf-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 28px;
+}
+.xf-drag {
+  position: absolute;
+  left: 0; top: 0;
+  width: 100%; height: 28px;
+  -webkit-app-region: drag;
+}
+.xf-title {
+  position: relative;
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: var(--dim);
+  flex: 0 0 auto;
+}
+.xf-actions {
+  position: relative;
+  display: flex;
+  gap: 6px;
+}
+.m-btn {
+  width: 26px; height: 26px;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--panel-2); color: var(--text);
+  border: 1px solid var(--border); border-radius: 6px;
+  font-size: 13px; cursor: pointer;
+  -webkit-app-region: no-drag;
+}
+.m-btn:hover { border-color: var(--text); }
+.m-btn.pinned { color: #fff; border-color: #fff; background: rgba(255,255,255,0.12); }
+.fold-btn { width: 22px; height: 22px; font-size: 11px; }
+
+/* ---------- 通用分区 ---------- */
+.xf-section {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px;
+}
+
+/* ---------- 上部横推 crossfader：黑槽 + 金属拨片（风格同主面板 BPM 推子，横版） ---------- */
+.xf-cross {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.xf-tag {
+  width: 24px; height: 24px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 6px; font-weight: 700; font-size: 12px;
+  flex: 0 0 24px;
+}
+.tag-a { background: rgba(255,255,255,0.14); color: var(--a); }
+.tag-b { background: rgba(255,255,255,0.14); color: var(--b); }
+
+.xf-rail {
+  position: relative;
+  flex: 1;
+  height: 34px;
+  cursor: pointer;
+  touch-action: none;
+}
+/* 水平黑槽：细轨道垂直居中，内凹阴影（同主面板 .fader-rail 横版） */
+.xf-rail::before {
+  content: "";
+  position: absolute; left: 0; right: 0; top: 50%; height: 7px;
+  transform: translateY(-50%);
+  background: #17191c; border-radius: 3px;
+  box-shadow: inset 0 0 0 1px #0d0f11, inset 0 2px 5px rgba(0,0,0,.65);
+}
+/* 槽上刻度竖线（8 格） */
+.xf-ticks {
+  position: absolute; left: 0; right: 0; top: 50%; height: 18px;
+  transform: translateY(-50%);
+  background: repeating-linear-gradient(90deg, rgba(255,255,255,.16) 0 1px, transparent 1px 12.5%);
+  pointer-events: none;
+}
+/* 0 位居中刻度线 */
+.xf-mid {
+  position: absolute;
+  left: 50%; top: 5px; bottom: 5px;
+  width: 1px;
+  background: rgba(255,255,255,0.28);
+  pointer-events: none;
+}
+/* 金属竖扁拨片：骑在黑槽上，右侧绿色刻度线（参考实拍 DJ 设备） */
+.xf-knob {
+  position: absolute;
+  top: 50%; width: 18px; height: 28px;
+  transform: translate(-50%, -50%);
+  border-radius: 3px;
+  background: linear-gradient(#e9ebee 0%, #c7cad0 45%, #9aa0a8 55%, #b9bdc3 100%);
+  border: 1px solid #2a2d31;
+  box-shadow: 0 2px 4px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.5);
+  cursor: grab;
+  pointer-events: none;
+}
+.xf-knob::after {
+  content: "";
+  position: absolute; right: 3px; top: 4px; bottom: 4px; width: 2px;
+  background: var(--good);
+  box-shadow: 0 0 4px rgba(255,255,255,.8);
+}
+.xf-readout {
+  flex: 0 0 56px;
+  text-align: center;
+  font-size: 11px;
+  color: var(--dim);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 中部可伸缩电平区 ---------- */
+.xf-meter {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+.xf-meter-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.xf-meter-title {
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: var(--dim);
+  flex: 0 0 auto;
+}
+/* 曲线模式按钮组 + 强度滑杆 */
+.xf-curve-ctl {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+}
+.xf-mode-group {
+  display: flex;
+  gap: 2px;
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 2px;
+}
+.mode-btn {
+  background: transparent;
+  border: none;
+  color: var(--dim);
+  font-size: 11px;
+  padding: 3px 9px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.mode-btn:hover { color: #fff; }
+.mode-btn.active { background: #fff; color: #141619; }
+#reverseBtn {
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+}
+#reverseBtn.active { background: #fff; color: #141619; border-color: #fff; }
+.xf-amt {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--dim);
+}
+.xf-amt input[type=range] { width: 80px; accent-color: #fff; }
+.amt-val { width: 36px; text-align: right; font-variant-numeric: tabular-nums; }
+
+.xf-meter-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 170px;
+  min-height: 64px;
+  overflow: hidden;
+}
+.xf-meter-body.collapsed { display: none; }
+
+.meter-curve {
+  flex: 1;
+  min-height: 60px;
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 6px;
+}
+#curveCanvas { width: 100%; height: 100%; display: block; }
+
+.level-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.level-track {
+  flex: 1;
+  height: 14px;
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  overflow: hidden;
+}
+.level-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 7px;
+  transition: width 0.06s linear;
+}
+.fill-a { background: var(--a); }
+.fill-b { background: var(--b); }
+.level-pct {
+  width: 48px;
+  text-align: right;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: var(--dim);
+}
+
+.xf-resizer {
+  height: 8px;
+  margin: 0 -4px;
+  cursor: ns-resize;
+  border-radius: 4px;
+}
+.xf-resizer:hover { background: rgba(255,255,255,0.08); }
+.xf-meter.collapsed .xf-resizer { display: none; }

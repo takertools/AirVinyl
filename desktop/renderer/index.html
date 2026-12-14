@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' blob:; worker-src 'self' blob:; connect-src 'self' avfile:; media-src 'self' file: avfile:; style-src 'self' 'unsafe-inline'; img-src 'self' data:;" />
+  <title>AirVinyl</title>
+  <link rel="stylesheet" href="styles.css?v=18" />
+  <style>
+    .pl-list { scrollbar-width: thin; scrollbar-color: #2a2d33 transparent; }
+    .pl-list::-webkit-scrollbar { width: 8px; height: 8px; background: transparent; }
+    .pl-list::-webkit-scrollbar-track { background: transparent; }
+    .pl-list::-webkit-scrollbar-track-piece { background: transparent; }
+    .pl-list::-webkit-scrollbar-thumb { background: #2a2d33; border: none; border-radius: 4px; }
+    .pl-list::-webkit-scrollbar-thumb:hover { background: #3a3e45; }
+    .pl-list::-webkit-scrollbar-button { display: none; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- 顶栏 -->
+    <header class="topbar">
+      <div class="brand">
+        <img id="brandGlyph" class="brand-glyph" src="../resources/airvinyl_raw.png" alt="AirVinyl" />
+      </div>
+      <div class="conn-right">
+        <div class="conn-wrap">
+          <div class="conn-head">
+          <span id="statusDot" class="dot"></span>
+          <span id="statusText">等待手机连接…</span>
+          <button id="peerToggle" class="peer-toggle" type="button" title="查看已连接设备" hidden>▾</button>
+          <span class="conn-sep">|</span>
+          <span id="hostIp">—</span>
+        </div>
+        <div id="peerMenu" class="conn-pop" hidden></div>
+      </div>
+        <button id="settingsBtn" class="btn small settings-btn" type="button" title="打开设置">⚙</button>
+        <button id="favBtn" class="btn small fav-btn" type="button">收藏夹</button>
+      </div>
+    </header>
+
+    <!-- 主体：左 B-Turntable（伴奏盘），右 A-Turntable（主搓碟盘） -->
+    <main class="stage">
+
+      <!-- ============ B-Turntable：伴奏盘 ============ -->
+      <section class="card deck deck-b">
+        <div class="deck-head">
+          <span class="deck-name">B-Turntable</span>
+          <span class="deck-tag">伴奏</span>
+        </div>
+
+        <!-- 伴奏播放列表：上绿框 = 歌曲列表 -->
+        <aside class="playlist pl-b">
+          <div class="pl-title">
+            <span>伴奏列表</span>
+            <span class="b-hint">双击音乐播放</span>
+            <div class="pl-btns">
+              <button id="openBBtn" class="btn small" type="button">载入伴奏</button>
+              <button id="openBFolderBtn" class="btn small" type="button">载入文件夹</button>
+            </div>
+          </div>
+          <div class="pl-head">
+            <span class="col-cover"></span>
+            <span class="col-name col-sortable" data-sort="name">歌曲名</span>
+            <span class="col-bpm col-sortable" data-sort="bpm">BPM</span>
+            <span class="col-key col-sortable" data-sort="key">KEY</span>
+            <span class="col-time col-sortable" data-sort="time">时间</span>
+          </div>
+          <div class="pl-list" id="bList"></div>
+        </aside>
+
+        <!-- 封面区：下绿框 = 当前选中伴奏的封面（占位，后续接内嵌封面） -->
+        <div class="cover-b">
+          <div class="cover-art">封面</div>
+          <div class="cover-info">
+            <div class="cover-name">未选择伴奏</div>
+            <div class="cover-sub">
+              <span class="cs-bpm"></span>
+              <span class="cs-sep">·</span>
+              <span class="cs-key"></span>
+              <span class="cs-sep">·</span>
+              <span class="cs-time"></span>
+            </div>
+          </div>
+          <div class="cover-b-side">
+            <div class="play-modes" aria-label="播放模式">
+              <button class="pm-btn active" data-pmode="order" title="顺序播放" type="button">
+                <svg viewBox="0 0 24 24" width="16" height="16"><path d="M3 6h13v2H3zM3 11h13v2H3zM3 16h9v2H3zM19 6l3 3-3 3M19 9h3M19 12l-3 3 3 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+              </button>
+              <button class="pm-btn" data-pmode="loop" title="单曲循环" type="button">
+                <svg viewBox="0 0 24 24" width="16" height="16"><path d="M17 2l4 4-4 4M3 11v2a4 4 0 0 0 4 4h11l-4-4M21 13v-2a4 4 0 0 0-4-4H6l4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+              </button>
+              <button class="pm-btn" data-pmode="shuffle" title="随机播放" type="button">
+                <svg viewBox="0 0 24 24" width="16" height="16"><path d="M3 6h4l10 12h4M3 18h4l3-3M18 6h3l-3-3M18 6l3 3M15 9l3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+            <div class="transport-b" aria-label="播放控制">
+              <button id="bPrevBtn" class="pm-btn" title="上一首" type="button">
+                <svg viewBox="0 0 24 24" width="16" height="16"><path d="M6 6h2v12H6zM20 6v12l-9-6z" fill="currentColor"/></svg>
+              </button>
+              <button id="bPauseBtn" class="pm-btn" title="暂停/播放" type="button">
+                <svg id="bPauseIcon" viewBox="0 0 24 24" width="16" height="16"><path d="M7 5h3v14H7zM14 5h3v14h-3z" fill="currentColor"/></svg>
+              </button>
+              <button id="bNextBtn" class="pm-btn" title="下一首" type="button">
+                <svg viewBox="0 0 24 24" width="16" height="16"><path d="M16 6h2v12h-2zM4 6v12l9-6z" fill="currentColor"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 控制行：蓝框播放按钮 + 黄框示意波形 -->
+        <div class="control-row">
+          <div class="wave wave-b wave-mini">
+            <canvas id="waveBCanvas"></canvas>
+            <div class="wave-progress" id="waveBProgress"></div>
+            <span id="curTimeB" class="wave-time left">00:00</span>
+            <span id="remainB" class="wave-time right">00:00</span>
+          </div>
+          <div class="wave-zoom" aria-label="B 波形缩放">
+            <button id="zoomBIn" class="zoom-btn" title="放大波形" type="button">+</button>
+            <button id="zoomBOut" class="zoom-btn" title="缩小波形" type="button">−</button>
+          </div>
+        </div>
+
+        <!-- 控制行以下固定等高区：与 A 尾部对齐，保证两侧波形/控制行顶对齐 -->
+        <div class="deck-bottom">
+          <!-- PAD 多功能模式：HOT CUE / LOOP -->
+          <div class="pad-modes">
+            <button class="pad-mode active" data-padmode="hotcue">HOT CUE</button>
+            <button class="pad-mode" data-padmode="loop">LOOP</button>
+          </div>
+
+          <!-- 8 个 PAD：定位 B-Turntable 音乐 -->
+          <div class="pads">
+            <button class="pad" data-pad="1">PAD 1</button>
+            <button class="pad" data-pad="2">PAD 2</button>
+            <button class="pad" data-pad="3">PAD 3</button>
+            <button class="pad" data-pad="4">PAD 4</button>
+            <button class="pad" data-pad="5">PAD 5</button>
+            <button class="pad" data-pad="6">PAD 6</button>
+            <button class="pad" data-pad="7">PAD 7</button>
+            <button class="pad" data-pad="8">PAD 8</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ A-Turntable：主搓碟盘 ============ -->
+      <section class="card deck deck-a">
+        <div class="deck-head">
+          <span class="deck-name">A-Turntable</span>
+        </div>
+
+        <div class="deck-body">
+          <!-- A 顶部读数条：RATE / 转速 / 方向 / 手机ω（图1红框位置） -->
+          <div class="deck-statusbar">
+            <div class="ro-item"><span class="ro-label">RATE</span><span id="rateValue" class="ro-value accent">0.00×</span></div>
+            <div class="ro-item"><span class="ro-label">转速</span><span id="rpmValue" class="ro-value">0.00</span></div>
+            <div class="ro-item"><span class="ro-label">方向</span><span id="dirValue" class="ro-value">—</span></div>
+            <div class="ro-item"><span class="ro-label">手机 ω</span><span id="zValue" class="ro-value">0.00</span></div>
+          </div>
+
+          <div class="deck-main">
+          <!-- A 转盘区：基准 / 模式 + 转盘 -->
+          <div class="disc-area">
+            <div class="deck-controls">
+              <div class="rpm-row">
+                <button class="rpm-btn active" data-rpm="33.333">33⅓</button>
+                <button class="rpm-btn" data-rpm="45">45</button>
+              </div>
+              <div class="mode-row">
+                <button class="mode-btn active" data-mode="auto">CD</button>
+                <button class="mode-btn" data-mode="scratch">Vinyl</button>
+              </div>
+            </div>
+            <div class="disc-stage">
+              <div class="disc disc-a">
+                <canvas id="discCanvas"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- A 8 个 HOT CUE：两列各 4 个（占位，后续接定位/记忆点） -->
+          <aside class="ahotcues">
+            <div class="ahc-grid">
+              <button class="ahc" data-ahc="1">CUE 1</button>
+              <button class="ahc" data-ahc="2">CUE 2</button>
+              <button class="ahc" data-ahc="3">CUE 3</button>
+              <button class="ahc" data-ahc="4">CUE 4</button>
+              <button class="ahc" data-ahc="5">CUE 5</button>
+              <button class="ahc" data-ahc="6">CUE 6</button>
+              <button class="ahc" data-ahc="7">CUE 7</button>
+              <button class="ahc" data-ahc="8">CUE 8</button>
+            </div>
+          </aside>
+
+          <!-- A 播放列表：右侧一整条大列表，双击载入 A-Turntable -->
+          <aside class="playlist pl-a">
+            <div class="pl-title">
+              <span>播放列表</span>
+              <div class="pl-btns">
+                <button id="openBtn" class="btn small" type="button">载入曲目</button>
+                <button id="openFolderBtn" class="btn small" type="button">载入文件夹</button>
+              </div>
+            </div>
+            <div class="pl-head">
+              <span class="col-cover"></span>
+              <span class="col-name col-sortable" data-sort="name">歌曲名</span>
+              <span class="col-bpm col-sortable" data-sort="bpm">BPM</span>
+              <span class="col-key col-sortable" data-sort="key">KEY</span>
+              <span class="col-time col-sortable" data-sort="time">时间</span>
+            </div>
+            <div class="pl-list" id="aList">
+              <div class="pl-empty">暂无音乐 · 点「载入曲目」多选或「载入文件夹」批量添加</div>
+            </div>
+          </aside>
+          </div><!-- /.deck-main -->
+        </div>
+
+        <div class="track-meta">
+          <div id="trackTitle" class="track-title">未载入音频</div>
+          <div id="trackSub" class="track-sub"></div>
+        </div>
+
+        <!-- 控制行：蓝框播放按钮 + 黄框示意波形 -->
+        <div class="control-row">
+          <button id="playBtn" class="play-btn" aria-label="播放/暂停">
+            <svg id="playIcon" viewBox="0 0 24 24" width="20" height="20"><path d="M8 5v14l11-7z"/></svg>
+          </button>
+          <div class="wave wave-a wave-mini">
+            <canvas id="waveCanvas"></canvas>
+            <div class="wave-progress" id="waveProgress"></div>
+            <span id="curTime" class="wave-time left">00:00</span>
+            <span id="duration" class="wave-time right">00:00</span>
+          </div>
+          <div class="wave-zoom" aria-label="波形缩放">
+            <button id="zoomIn" class="zoom-btn" title="放大波形" type="button">+</button>
+            <button id="zoomOut" class="zoom-btn" title="缩小波形" type="button">−</button>
+          </div>
+        </div>
+
+        <!-- 控制行以下固定等高区：与 B 尾部对齐，保证两侧波形/控制行顶对齐 -->
+        <div class="deck-bottom">
+          <div class="bottom-panels">
+            <!-- 左黄框：BPM / 调性 -->
+            <div class="meter-panel">
+              <div class="meter-cell">
+                <div class="meter-label">BPM</div>
+                <div id="bpmValue" class="meter-value">--.-</div>
+                <button class="cell-btn" id="syncBtn" type="button">SYNC</button>
+              </div>
+              <div class="meter-cell">
+                <div class="meter-label">调性 KEY</div>
+                <div id="keyValue" class="meter-value">—</div>
+                <button class="cell-btn" id="keySyncBtn" type="button">对KEY</button>
+              </div>
+            </div>
+            <!-- 右黄框：5 条竖推 BPM / 声调 / 高音 / 中音 / 低音 -->
+            <div class="fader-panel">
+              <div class="v-fader" data-fader="bpm">
+                <span class="fader-label">BPM</span>
+                <div class="fader-mid">
+                  <span class="fader-led"></span>
+                  <div class="fader-rail" data-min="-100" data-max="100"><div class="fader-knob"></div></div>
+                  <button class="fader-reset" type="button" title="重置">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><polyline points="3 4 3 9 8 9"/></svg>
+                  </button>
+                </div>
+                <span class="fader-val" id="fBpm">0</span>
+              </div>
+              <div class="v-fader" data-fader="pitch">
+                <span class="fader-label">声调</span>
+                <div class="fader-mid">
+                  <span class="fader-led"></span>
+                  <div class="fader-rail" data-min="-12" data-max="12"><div class="fader-knob"></div></div>
+                  <button class="fader-reset" type="button" title="重置">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><polyline points="3 4 3 9 8 9"/></svg>
+                  </button>
+                </div>
+                <span class="fader-val" id="fPitch">0</span>
+              </div>
+              <div class="v-fader" data-fader="treble">
+                <span class="fader-label">高音</span>
+                <div class="fader-mid">
+                  <span class="fader-led"></span>
+                  <div class="fader-rail" data-min="-100" data-max="100"><div class="fader-knob"></div></div>
+                  <button class="fader-reset" type="button" title="重置">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><polyline points="3 4 3 9 8 9"/></svg>
+                  </button>
+                </div>
+                <span class="fader-val" id="fTreble">0</span>
+              </div>
+              <div class="v-fader" data-fader="mid">
+                <span class="fader-label">中音</span>
+                <div class="fader-mid">
+                  <span class="fader-led"></span>
+                  <div class="fader-rail" data-min="-100" data-max="100"><div class="fader-knob"></div></div>
+                  <button class="fader-reset" type="button" title="重置">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><polyline points="3 4 3 9 8 9"/></svg>
+                  </button>
+                </div>
+                <span class="fader-val" id="fMid">0</span>
+              </div>
+              <div class="v-fader" data-fader="bass">
+                <span class="fader-label">低音</span>
+                <div class="fader-mid">
+                  <span class="fader-led"></span>
+                  <div class="fader-rail" data-min="-100" data-max="100"><div class="fader-knob"></div></div>
+                  <button class="fader-reset" type="button" title="重置">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><polyline points="3 4 3 9 8 9"/></svg>
+                  </button>
+                </div>
+                <span class="fader-val" id="fBass">0</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 收藏夹：整个主区最右侧独立侧栏，由顶栏按钮开关 -->
+      <aside class="fav-sidebar" id="favPanel">
+        <div class="pl-title fav-title">
+          <span class="fav-title-text">收藏夹</span>
+          <div class="fav-tabs">
+            <button class="fav-tab active" data-favtab="fx" type="button">效果</button>
+            <button class="fav-tab" data-favtab="bk" type="button">伴奏</button>
+          </div>
+          <button id="favToggle" class="fav-toggle" type="button" title="收起">✕</button>
+        </div>
+        <div class="fav-body" id="favBody">
+          <div class="pl-head">
+            <span class="col-cover"></span>
+            <span class="col-name">歌曲名</span>
+            <span class="col-bpm">BPM</span>
+            <span class="col-key">KEY</span>
+            <span class="col-time">时间</span>
+          </div>
+          <div class="pl-list" id="favList">
+            <div class="pl-empty">暂无收藏 · 右键曲目加入收藏</div>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Crossfader 入口：推子本体在独立 AirCrossFader 悬浮窗；主窗保留打开入口 -->
+    <section class="airfader-panel">
+      <span class="af-panel-title">混音</span>
+      <button id="afXfaderBtn" class="btn small" type="button" title="打开独立 AirCrossFader 推子窗（F9）">AirCrossFader</button>
+    </section>
+  </div>
+
+  <!-- 热键映射设置面板 -->
+  <div id="keysPanel" class="keys-panel hidden">
+    <div class="keys-head">
+      <span class="keys-title">热键映射</span>
+      <button id="keysClose" class="m-btn" type="button" title="关闭">✕</button>
+    </div>
+    <div class="keys-body" id="keysBody"></div>
+    <div class="keys-foot">
+      <button id="keysReset" class="btn small" type="button">恢复默认</button>
+      <span class="keys-hint">点按键格后按下新键绑定 · Esc 取消</span>
+    </div>
+  </div>
+
+  <!-- 曲目右键菜单 -->
+  <div id="ctxMenu" class="ctx-menu hidden">
+    <div class="ctx-item" data-act="load">载入歌曲</div>
+    <div class="ctx-item" data-act="fav"><span class="ctx-fav-label">收藏</span></div>
+    <div class="ctx-item ctx-rate-row">
+      <span class="ctx-rate-label">评分</span>
+      <span class="ctx-stars" id="ctxStars">
+        <span class="ctx-star" data-act="rate" data-val="1">★</span>
+        <span class="ctx-star" data-act="rate" data-val="2">★</span>
+        <span class="ctx-star" data-act="rate" data-val="3">★</span>
+        <span class="ctx-star" data-act="rate" data-val="4">★</span>
+        <span class="ctx-star" data-act="rate" data-val="5">★</span>
+      </span>
+    </div>
+    <div class="ctx-item" data-act="rate" data-val="0">取消评分</div>
+    <div class="ctx-item" data-act="folder">打开所在文件夹</div>
+    <div class="ctx-item" data-act="cover">编辑封面…</div>
+    <div class="ctx-item ctx-danger" data-act="remove">移出列表</div>
+  </div>
+
+  <audio id="audio" preload="metadata"></audio>
+  <audio id="bAudio" preload="metadata"></audio>
+  <script src="scratch-engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

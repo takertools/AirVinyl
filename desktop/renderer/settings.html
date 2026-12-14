@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:" />
+  <title>设置</title>
+  <link rel="stylesheet" href="settings.css" />
+</head>
+<body>
+  <header class="set-bar">
+    <span class="set-drag"></span>
+    <span class="set-title">设置</span>
+    <div class="set-actions">
+      <button id="pinBtn" class="m-btn" title="置顶切换">⇪</button>
+      <button id="closeBtn" class="m-btn" title="关闭">✕</button>
+    </div>
+  </header>
+
+  <section class="set-section">
+    <!-- 界面 -->
+    <div class="set-card">
+      <div class="set-card-head">
+        <span class="set-card-title">界面</span>
+        <button id="swapBtn" class="btn small" type="button">A/B</button>
+      </div>
+      <p class="set-card-desc">左右切换 A 盘与 B 盘的摆放位置。</p>
+    </div>
+
+    <!-- 调试 -->
+    <div class="set-card">
+      <div class="set-card-head">
+        <span class="set-card-title">调试</span>
+        <button id="debugBtn" class="btn small toggle" type="button">显示数据</button>
+      </div>
+      <div id="debugBody" class="debug-body hidden">
+        <div class="debug-row"><span class="debug-k">本机服务</span><span class="debug-v" id="dbgHost">—</span></div>
+        <div class="debug-row"><span class="debug-k">已连接设备</span><span class="debug-v" id="dbgPeer">暂无设备</span></div>
+        <div class="debug-row"><span class="debug-k">报文计数</span><span class="debug-v" id="dbgPackets">0</span></div>
+        <div class="debug-row"><span class="debug-k">基准</span><span class="debug-v" id="dbgBase">33.33 RPM</span></div>
+        <div class="debug-row"><span class="debug-k">诊断净值</span><span class="debug-v" id="dbgDiag">—</span></div>
+      </div>
+    </div>
+
+    <!-- 热键映射 -->
+    <div class="set-card">
+      <div class="set-card-head">
+        <span class="set-card-title">热键映射</span>
+        <button id="hotkeysBtn" class="btn small" type="button">打开</button>
+      </div>
+      <p class="set-card-desc">为 A/B 盘播放、搓碟、CUE、SYNC 等动作绑定键盘快捷键。</p>
+    </div>
+
+    <!-- 扫码快连 -->
+    <div class="set-card">
+      <div class="set-card-head">
+        <span class="set-card-title">扫码快连</span>
+        <button id="qrRefreshBtn" class="btn small" type="button">刷新</button>
+      </div>
+      <p class="set-card-desc">手机 App 扫码后自动填入本机地址；也可手动照填下方 IP。</p>
+      <div id="qrBody" class="qr-body">
+        <img id="qrImg" class="qr-img" alt="配对二维码" />
+        <div class="qr-meta">
+          <div class="qr-row"><span class="qr-k">地址</span><span class="qr-v" id="qrAddr">检测中…</span></div>
+          <div class="qr-row"><span class="qr-k">端口</span><span class="qr-v" id="qrPort">9000</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="settings.js"></script>
+</body>
+</html>

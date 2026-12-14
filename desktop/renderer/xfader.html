@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self';" />
+  <title>AirCrossFader</title>
+  <link rel="stylesheet" href="xfader.css" />
+</head>
+<body>
+  <header class="xf-bar">
+    <span class="xf-drag"></span>
+    <span class="xf-title">AirCrossFader</span>
+    <div class="xf-actions">
+      <button id="pinBtn" class="m-btn" title="置顶切换">⇪</button>
+      <button id="closeBtn" class="m-btn" title="关闭">✕</button>
+    </div>
+  </header>
+
+  <!-- 上部：横推 crossfader（黑槽 + 金属拨片，风格同主面板 BPM 推子） -->
+  <section class="xf-section xf-cross">
+    <span class="xf-tag tag-a">A</span>
+    <div class="xf-rail" id="xfRail" title="拖动分配 A/B">
+      <div class="xf-ticks"></div>
+      <div class="xf-mid"></div>
+      <div class="xf-knob" id="xfKnob"></div>
+    </div>
+    <span class="xf-tag tag-b">B</span>
+    <span class="xf-readout" id="xfReadout">居中</span>
+  </section>
+
+  <!-- 中部：可折叠 / 可拖拽伸缩的电平响应区（曲线模式 + 强度） -->
+  <section class="xf-section xf-meter" id="meterSection">
+    <div class="xf-meter-head" id="meterHead">
+      <span class="xf-meter-title">电平响应</span>
+      <div class="xf-curve-ctl">
+        <div class="xf-mode-group" id="typeGroup">
+          <button type="button" class="mode-btn" data-type="linear" title="直线：分区硬切，触发点由滑杆调节">直线</button>
+          <button type="button" class="mode-btn active" data-type="equal" title="渐变：等功率平滑曲线">渐变</button>
+        </div>
+        <button type="button" id="reverseBtn" class="mode-btn" title="反转：左右 A↔B 互换">反转</button>
+        <label class="xf-amt">
+          <span id="amtLabel">强度</span>
+          <input type="range" id="amtSlider" min="0" max="100" step="1" value="0" />
+          <span id="amtVal" class="amt-val">0%</span>
+        </label>
+      </div>
+      <button id="meterFold" class="m-btn fold-btn" title="折叠 / 展开电平区">▾</button>
+    </div>
+    <div class="xf-meter-body" id="meterBody">
+      <div class="meter-curve"><canvas id="curveCanvas"></canvas></div>
+      <div class="level-row">
+        <span class="level-tag tag-a">A</span>
+        <div class="level-track"><div id="barA" class="level-fill fill-a"></div></div>
+        <span id="pctA" class="level-pct">0%</span>
+      </div>
+      <div class="level-row">
+        <span class="level-tag tag-b">B</span>
+        <div class="level-track"><div id="barB" class="level-fill fill-b"></div></div>
+        <span id="pctB" class="level-pct">0%</span>
+      </div>
+    </div>
+    <div class="xf-resizer" id="meterResizer" title="拖拽调整电平区高度"></div>
+  </section>
+
+  <script src="xfader.js"></script>
+</body>
+</html>
