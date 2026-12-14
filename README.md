@@ -9,8 +9,8 @@
 ```
 AirVinyl/
 ├── desktop/   # Electron 桌面版（Windows / macOS），本地服务端 + 转盘界面
-├── ios/       # iOS 工程（UIKit，Xcode 打开 AirVinyl-iOS）
-└── android/   # Android 工程（待旧机开机后补齐最新冻结版）
+├── android/   # Android 工程（GyroVinyl，包名 com.taker.gyrovinyl）
+└── ios/       # iOS 工程（UIKit，Xcode 打开 AirVinyl-iOS）
 ```
 
 ## 各端说明
@@ -25,8 +25,15 @@ AirVinyl/
 - Xcode 打开 `ios/` 下工程，含陀螺驱动 `GyroDriver.swift`、DVS 发送 `DvsSender.swift`。
 - 陀螺零偏校准后冻结，静止不漂移；慢转/满速均稳定。
 
-### android
-- 最新零偏冻结版 APK 与源码暂存于旧开发机，开机后补入本仓库。
+### android（GyroVinyl / 包名 com.taker.gyrovinyl）
+- 手动构建：`build.ps1`（JDK 17 + build-tools 34 + Platform 33），产物 `build/GyroVinyl.apk`。
+- 陀螺零偏校准后冻结，静止不漂移；残留走位为老机型 MEMS 陀螺硬件老化，非软件问题。
+- AirFader 页带「本地音量」推子，可调手机本地盘动 / 手搓播放音量，与发往电脑的 A/B 渐变互不干扰。
+
+### ios（UIKit / Xcode）
+- Xcode 打开 `ios/` 下工程，含陀螺驱动 `GyroDriver.swift`、DVS 发送 `DvsSender.swift`。
+- 陀螺零偏校准后冻结，静止不漂移；慢转/满速均稳定。
+- 注：仓库内为基线副本，最新 Xcode 工程以 Mac 本地为准。
 
 ## 连接方式
 1. 电脑与手机连同一 Wi-Fi。
@@ -34,5 +41,6 @@ AirVinyl/
 3. 手机 AirVinyl → DVS 模式 → 填电脑 IP，端口 `9000`，连接即可。
 
 ## 状态
-- 桌面 / iOS：定稿收货。
-- Android：算法定稿，残留走位为老机型 MEMS 陀螺硬件老化，非软件问题。
+- 桌面 / Android：定稿收货。
+- Android 残留走位为老机型 MEMS 陀螺硬件老化，非软件问题。
+- iOS：最新工程在 Mac，待开机对齐本轮 AirFader 本地音量。
